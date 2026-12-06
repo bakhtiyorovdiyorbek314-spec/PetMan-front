@@ -12,9 +12,8 @@ export enum ProductStatus {
 }
 
 export enum ProductCollection {
-  DOG = "DOG",
-  CAT = "CAT",
-  HAMSTER = "HAMSTER",
-  BIRD = " BIRD",
-  OTHER = "OTHER",
+  ACCESSORIES = "ACCESSORIES",
+  FOOD = "FOOD",
+  CAGE = "CAGE",
+  CLOTHES = "CLOTHES",
 }
