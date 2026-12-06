@@ -162,9 +162,7 @@ export default function HomeNavbar(props: HomeNavbarProps) {
         </Stack>
         <Stack className={"header-frame"}>
           <Stack className={"detail"}>
-            <Box className={"head-main-txt"}>
-              World's Most Delicious Cousine
-            </Box>
+            <Box className={"head-main-txt"}>동물도 애기처럼 !!!</Box>
             <Box className={"wel-txt"}>The Choice, not just a choice</Box>
             <Box className={"service-txt"}>24 hours service</Box>
             <Box className={"signup"}>

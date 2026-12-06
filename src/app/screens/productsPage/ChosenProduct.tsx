@@ -14,14 +14,10 @@ import "swiper/css/thumbs";
 
 import { createSelector, Dispatch } from "@reduxjs/toolkit";
 import { Product } from "../../../lib/types/product";
-import { useDispatch, useSelector } from "react-redux";
-import { setChosenProduct, setRestaurant } from "./slice";
+import { DefaultRootState, useDispatch, useSelector } from "react-redux";
+import { setChosenProduct, setShop } from "./slice";
 import { Member } from "../../../lib/types/member";
-import {
-  retrieveChosenProduct,
-  retrieveProducts,
-  retrieveRestaurant,
-} from "./selector";
+import { retrieveChosenProduct, retrieveShop } from "./selector";
 import ProductService from "../../services/ProductsService";
 import MemberService from "../../services/MemberService";
 import { serverApi } from "../../../lib/config";
@@ -30,17 +26,14 @@ import { CartItem } from "../../../lib/types/search";
 /**REDUX & SLICE  */
 const actionDispatch = (dispatch: Dispatch) => ({
   setChosenProduct: (data: Product) => dispatch(setChosenProduct(data)),
-  setRestaurant: (data: Member) => dispatch(setRestaurant(data)),
+  setShop: (data: Member) => dispatch(setShop(data)),
 });
 /**REDUX &  SELECTOR */
 const chosenProductRetriever = createSelector(
   retrieveChosenProduct,
   (chosenProduct) => ({ chosenProduct }),
 );
-const restaurantRetriever = createSelector(
-  retrieveRestaurant,
-  (restaurant) => ({ restaurant }),
-);
+const shopRetriever = createSelector(retrieveShop, (shop) => ({ shop }));
 
 interface ProductProps {
   onAdd: (item: CartItem) => void;
@@ -49,9 +42,9 @@ interface ProductProps {
 export default function ChosenProduct(props: ProductProps) {
   const { onAdd } = props;
   const { productId } = useParams<{ productId: string }>();
-  const { setRestaurant, setChosenProduct } = actionDispatch(useDispatch());
+  const { setShop, setChosenProduct } = actionDispatch(useDispatch());
   const { chosenProduct } = useSelector(chosenProductRetriever);
-  const { restaurant } = useSelector(restaurantRetriever);
+  const { shop } = useSelector(shopRetriever);
   useEffect(() => {
     const product = new ProductService();
 
@@ -62,8 +55,8 @@ export default function ChosenProduct(props: ProductProps) {
 
     const member = new MemberService();
     member
-      .getRestaurant()
-      .then((data) => setRestaurant(data))
+      .getShop()
+      .then((data) => setShop(data))
       .catch((err) => console.log(err));
   }, []);
   if (!chosenProduct) return null;
@@ -94,8 +87,8 @@ export default function ChosenProduct(props: ProductProps) {
             <strong className={"product-name"}>
               {chosenProduct?.productName}
             </strong>
-            <span className={"resto-name"}>{restaurant?.memberNick}</span>
-            <span className={"resto-name"}>{restaurant?.memberPhone}</span>
+            <span className={"resto-name"}>{shop?.memberNick}</span>
+            <span className={"resto-name"}>{shop?.memberPhone}</span>
             <Box className={"rating-box"}>
               <Rating name="half-rating" defaultValue={2.5} precision={0.5} />
               <div className={"evaluation-box"}>

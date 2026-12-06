@@ -16,4 +16,5 @@ export enum ProductCollection {
   FOOD = "FOOD",
   CAGE = "CAGE",
   CLOTHES = "CLOTHES",
+  OTHER = "OTHER",
 }

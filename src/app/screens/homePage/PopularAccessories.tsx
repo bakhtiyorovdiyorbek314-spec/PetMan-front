@@ -10,28 +10,28 @@ import VisibilityIcon from "@mui/icons-material/Visibility";
 import DescriptionOutlinedIcon from "@mui/icons-material/DescriptionOutlined";
 import { useSelector } from "react-redux";
 import { createSelector } from "reselect";
-import { retrievePopularDishes } from "./selector";
+import { retrievePopularAccessories } from "./selector";
 import { Product } from "../../../lib//types/product";
 import { serverApi } from "../../../lib/config";
 
 /**REDUX &  SELECTOR */
 
-const popularDishesRetriever = createSelector(
-  retrievePopularDishes,
-  (popularDishes) => ({ popularDishes }),
+const popularAccessoriesRetriever = createSelector(
+  retrievePopularAccessories,
+  (popularAccessories) => ({ popularAccessories }),
 );
 
-export default function PopularDishes() {
-  const { popularDishes } = useSelector(popularDishesRetriever);
-  // console.log("popularDishes:", popularDishes);
+export default function PopularAccessories() {
+  const { popularAccessories } = useSelector(popularAccessoriesRetriever);
+  // console.log("popularAccessories:", popularAccessories);
   return (
-    <div className="popular-dishes-frame">
+    <div className="popular-accessories-frame">
       <Container>
         <Stack className="popular-section">
-          <Box className="category-title">Popular Dishes</Box>
+          <Box className="category-title">Popular Accessories</Box>
           <Stack className="cards-frame">
-            {popularDishes.length !== 0 ? (
-              popularDishes.map((product: Product) => {
+            {popularAccessories.length !== 0 ? (
+              popularAccessories.map((product: Product) => {
                 const imagePath = `${serverApi}/${product.productImages[0]}`;
                 return (
                   <CssVarsProvider key={product._id}>

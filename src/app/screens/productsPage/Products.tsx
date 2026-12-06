@@ -11,7 +11,7 @@ import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import { createSelector, Dispatch } from "@reduxjs/toolkit";
 import { Product, ProductInquiry } from "../../../lib/types/product";
 import { useDispatch, useSelector } from "react-redux";
-import { setChosenProduct, setProducts, setRestaurant } from "./slice";
+import { setChosenProduct, setProducts, setShop } from "./slice";
 import { Member } from "../../../lib/types/member";
 import { retrieveProducts } from "./selector";
 import ProductService from "../../services/ProductsService";
@@ -41,7 +41,7 @@ export default function Products(props: ProductProps) {
     page: 1,
     limit: 8,
     order: "createdAt",
-    productCollection: ProductCollection.DISH,
+    productCollection: ProductCollection.ACCESSORIES,
     search: "",
   });
   const [searchText, setSearchText] = useState<string>("");
@@ -179,54 +179,55 @@ export default function Products(props: ProductProps) {
                   variant={"contained"}
                   color={
                     productSearch.productCollection ===
-                    ProductCollection.DESSERT
+                    ProductCollection.CLOTHES
                       ? "primary"
                       : "secondary"
                   }
                   onClick={() =>
-                    searchCollectionHandler(ProductCollection.DESSERT)
+                    searchCollectionHandler(ProductCollection.CLOTHES)
                   }
                 >
-                  Dessert
+                  Clothes
                 </Button>
                 <Button
                   variant={"contained"}
                   color={
-                    productSearch.productCollection === ProductCollection.DRINK
+                    productSearch.productCollection === ProductCollection.CAGE
                       ? "primary"
                       : "secondary"
                   }
                   onClick={() =>
-                    searchCollectionHandler(ProductCollection.DRINK)
+                    searchCollectionHandler(ProductCollection.CAGE)
                   }
                 >
-                  Drink
+                  Cage
                 </Button>
                 <Button
                   variant={"contained"}
                   color={
-                    productSearch.productCollection === ProductCollection.SALAD
+                    productSearch.productCollection === ProductCollection.FOOD
                       ? "primary"
                       : "secondary"
                   }
                   onClick={() =>
-                    searchCollectionHandler(ProductCollection.SALAD)
+                    searchCollectionHandler(ProductCollection.FOOD)
                   }
                 >
-                  Salad
+                  Food
                 </Button>
                 <Button
                   variant={"contained"}
                   color={
-                    productSearch.productCollection === ProductCollection.DISH
+                    productSearch.productCollection ===
+                    ProductCollection.ACCESSORIES
                       ? "primary"
                       : "secondary"
                   }
                   onClick={() =>
-                    searchCollectionHandler(ProductCollection.DISH)
+                    searchCollectionHandler(ProductCollection.ACCESSORIES)
                   }
                 >
-                  Dish
+                  Accessories
                 </Button>
               </div>
             </Stack>
@@ -235,10 +236,7 @@ export default function Products(props: ProductProps) {
               {products.length !== 0 ? (
                 products.map((product) => {
                   const imagePath = `${serverApi}/${product.productImages[0]}`;
-                  const sizeVolume =
-                    product.productCollection === "DRINK"
-                      ? product.productVolume + " L"
-                      : product.productSize + " size";
+
                   return (
                     <Stack
                       key={product._id}
@@ -249,7 +247,6 @@ export default function Products(props: ProductProps) {
                         className={"product-img"}
                         sx={{ backgroundImage: `url(${imagePath})` }}
                       >
-                        <div className={"product-sale"}>{sizeVolume}</div>
                         <Button
                           className={"shop-btn"}
                           onClick={(e) => {
@@ -296,7 +293,7 @@ export default function Products(props: ProductProps) {
                   );
                 })
               ) : (
-                <Box className="no-data">Products are not available!</Box>
+                <Box className="no-data"> Accessories are not available!</Box>
               )}
             </Stack>
           </Stack>
@@ -327,7 +324,7 @@ export default function Products(props: ProductProps) {
 
       <div className={"brands-logo"}>
         <Container className={"family-brands"}>
-          <Box className={"category-title"}>Our Family Brands</Box>
+          <Box className={"category-title"}>Veterinar Service</Box>
           <Stack className={"brand-list"}>
             <Box className={"review-box"}>
               <img src={"/img/gurme.png"} alt="" />

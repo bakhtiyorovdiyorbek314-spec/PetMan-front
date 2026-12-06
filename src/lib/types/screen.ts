@@ -10,8 +10,8 @@ export interface AppRootState {
 
 /* HOMEPAGE */
 export interface HomePageState {
-  popularProducts: Product[];
-  newProducts: Product[];
+  popularAccessories: Product[];
+  newAccessories: Product[];
   topUsers: Member[];
 }
 

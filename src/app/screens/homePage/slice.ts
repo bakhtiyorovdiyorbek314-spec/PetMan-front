@@ -1,9 +1,12 @@
 import { createSlice } from "@reduxjs/toolkit";
-import { HomePageState } from "../../../lib//types/screen";
+
+import { Product } from "../../../lib/types/product";
+import { Member } from "../../../lib/types/member";
+import { HomePageState } from "../../../lib/types/screen";
 
 const initialState: HomePageState = {
-  popularDishes: [],
-  newDishes: [],
+  popularAccessories: [],
+  newAccessories: [],
   topUsers: [],
 }; //boshlangich qiymat
 
@@ -11,11 +14,11 @@ const homePageSlice = createSlice({
   name: "homePage",
   initialState,
   reducers: {
-    setPopularDishes: (state, action) => {
-      state.popularDishes = action.payload;
+    setPopularAccessories: (state, action) => {
+      state.popularAccessories = action.payload;
     },
-    setNewDishes: (state, action) => {
-      state.newDishes = action.payload;
+    setNewAccessories: (state, action) => {
+      state.newAccessories = action.payload;
     },
     setTopUsers: (state, action) => {
       state.topUsers = action.payload;
@@ -23,7 +26,7 @@ const homePageSlice = createSlice({
   },
 });
 
-export const { setPopularDishes, setNewDishes, setTopUsers } =
+export const { setPopularAccessories, setNewAccessories, setTopUsers } =
   homePageSlice.actions;
 
 const HomePageReducer = homePageSlice.reducer;

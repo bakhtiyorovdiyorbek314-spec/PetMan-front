@@ -10,19 +10,22 @@ import Divider from "../../components/divider";
 
 import { useSelector } from "react-redux";
 import { createSelector } from "reselect";
-import { retrieveNewDishes } from "./selector";
-import { Product } from "../../../lib//types/product";
+import { retrieveNewAccessories } from "./selector";
+import { Product } from "../../../lib/types/product";
 import { serverApi } from "../../../lib/config";
 
 /**REDUX & SLICE SELECTOR */
 
-const newDishesRetriever = createSelector(retrieveNewDishes, (newDishes) => ({
-  newDishes,
-}));
+const newAccessoriesRetriever = createSelector(
+  retrieveNewAccessories,
+  (newAccessories) => ({
+    newAccessories,
+  }),
+);
 
-export default function NewDishes() {
-  const { newDishes } = useSelector(newDishesRetriever);
-  console.log("newDishes:", newDishes);
+export default function NewAccessories() {
+  const { newAccessories } = useSelector(newAccessoriesRetriever);
+  console.log("newAccessories:", newAccessories);
 
   return (
     <div className={"new-products-frame"}>
@@ -31,13 +34,9 @@ export default function NewDishes() {
           <Box className={"category-title"}>Fresh Menu</Box>
           <Stack className={"cards-frame"}>
             <CssVarsProvider>
-              {newDishes.length !== 0 ? (
-                newDishes.map((product: Product) => {
+              {newAccessories.length !== 0 ? (
+                newAccessories.map((product: Product) => {
                   const imagePath = `${serverApi}/${product.productImages[0]}`;
-                  const sizeVolume =
-                    product.productCollection === "DRINK"
-                      ? product.productVolume + "L"
-                      : product.productSize + "size";
 
                   return (
                     <Card
@@ -46,7 +45,6 @@ export default function NewDishes() {
                       className={"card"}
                     >
                       <CardOverflow>
-                        <div className="product-sale">{sizeVolume}</div>
                         <AspectRatio ratio="1">
                           <img src={imagePath} alt="" />
                         </AspectRatio>

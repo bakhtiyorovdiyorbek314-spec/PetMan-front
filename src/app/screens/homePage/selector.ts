@@ -5,14 +5,14 @@ import { AppRootState } from "../../../lib/types/screen";
 const selecthomePage = (state: AppRootState) => state.homePage;
 
 // data ni retrive orqali qabul qilamiz
-export const retrievePopularDishes = createSelector(
+export const retrievePopularAccessories = createSelector(
   selecthomePage,
-  (HomePage) => HomePage.popularDishes,
+  (HomePage) => HomePage.popularAccessories,
 );
 
-export const retrieveNewDishes = createSelector(
+export const retrieveNewAccessories = createSelector(
   selecthomePage,
-  (HomePage) => HomePage.newDishes,
+  (HomePage) => HomePage.newAccessories,
 );
 
 export const retrieveTopUsers = createSelector(

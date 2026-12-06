@@ -5,9 +5,9 @@ import { AppRootState } from "../../../lib/types/screen";
 const selectProductsPage = (state: AppRootState) => state.productsPage;
 
 // data ni retrive orqali qabul qilamiz
-export const retrieveRestaurant = createSelector(
+export const retrieveShop = createSelector(
   selectProductsPage,
-  (ProductsPage) => ProductsPage.restaurant,
+  (ProductsPage) => ProductsPage.shop,
 );
 
 export const retrieveChosenProduct = createSelector(
