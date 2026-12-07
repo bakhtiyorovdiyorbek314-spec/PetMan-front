@@ -13,7 +13,7 @@ export const plans = [
     author: "PetMan Store",
     date: "2 days ago",
     location: "South Korea, Suwon",
-    img: "/img/fresh.webp",
+    img: "/img/fresh.jpeg",
   },
   {
     title: "New Collection Launch",
@@ -21,7 +21,7 @@ export const plans = [
     author: "PetMan News",
     date: "5 days ago",
     location: "South Korea, Busan",
-    img: "/img/coming.webp",
+    img: "/img/coming.jpeg",
   },
   {
     title: "Join us on SNS",
@@ -29,6 +29,6 @@ export const plans = [
     author: "PetMan Community",
     date: "A week ago",
     location: "South Korea, Seoul",
-    img: "/img/food-city.webp",
+    img: "/img/food-city.jpeg",
   },
 ];

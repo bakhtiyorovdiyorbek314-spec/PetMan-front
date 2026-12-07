@@ -49,8 +49,15 @@ export default function OtherNavbar(props: OtherNavbarProps) {
       <Container className="navbar-container">
         <Stack className="menu">
           <Box>
-            <NavLink to="/">
-              <img className="brand-logo" src="/icons/burak.svg" />
+            <NavLink to="/" className="brand-logo">
+              <img
+                className="brand-favicon"
+                src="/img/favicon.png"
+                alt="PetMan"
+              />
+              <span className="brand-text">
+                Pet<span>Man</span>
+              </span>
             </NavLink>
           </Box>
           <Stack className="links">
@@ -102,10 +109,11 @@ export default function OtherNavbar(props: OtherNavbarProps) {
             ) : (
               <img
                 className="user-avatar"
+                alt="My profile"
                 src={
                   authMember?.memberImage
                     ? `${serverApi}/${authMember?.memberImage}`
-                    : "/icons/default-user.svg"
+                    : "/icons/default-user.png"
                 }
                 aria-haspopup={"true"}
                 onClick={handleLogoutClick}
@@ -123,6 +131,8 @@ export default function OtherNavbar(props: OtherNavbarProps) {
                   overflow: "visible",
                   filter: "drop-shadow(0px 2px 8px rgba(0,0,0,0.32))",
                   mt: 1.5,
+                  backgroundColor: "#fff5e7",
+                  color: "#261e18",
                   "& .MuiAvatar-root": {
                     width: 32,
                     height: 32,
@@ -137,7 +147,7 @@ export default function OtherNavbar(props: OtherNavbarProps) {
                     right: 14,
                     width: 10,
                     height: 10,
-                    bgcolor: "background.paper",
+                    bgcolor: "#fff5e7",
                     transform: "translateY(-50%) rotate(45deg)",
                     zIndex: 0,
                   },
@@ -148,7 +158,7 @@ export default function OtherNavbar(props: OtherNavbarProps) {
             >
               <MenuItem onClick={handleLogoutRequest}>
                 <ListItemIcon>
-                  <Logout fontSize="small" style={{ color: "blue" }} />
+                  <Logout fontSize="small" style={{ color: "#e03e6f" }} />
                 </ListItemIcon>
                 Logout
               </MenuItem>

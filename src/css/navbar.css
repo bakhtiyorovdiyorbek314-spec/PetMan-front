@@ -1,17 +1,45 @@
-.home-navbar {
+@import url("https://fonts.googleapis.com/css2?family=Nunito:wght@800&display=swap");
+
+/* ===== PetMan palette (admin panel dan olingan) ===== */
+:root {
+  --pm-cream: #fff5e7;
+  --pm-dark: #261e18;
+  --pm-pink: #e03e6f;
+  --pm-navy: #302440;
+  --pm-brown: #813714;
+
+  /* FON RASMI: shu yerda o'zingiz ishlatayotgan rasm yo'lini qo'ying */
+  --pm-banner: url("/public/img/banner.webp");
+}
+
+/* ===== umumiy: home va other navbar ===== */
+.home-navbar,
+.other-navbar {
   width: 100%;
-  height: 773px;
   display: flex;
-  background: url("/public/img/banner.webp");
+  background: var(--pm-banner);
   background-size: cover;
 }
 
-.home-navbar .navbar-container {
+.home-navbar {
+  height: 773px;
+}
+
+.other-navbar {
+  height: 400px;
+}
+
+.home-navbar .navbar-container,
+.other-navbar .navbar-container {
   margin-top: 55px;
+}
+
+.home-navbar .navbar-container {
   height: 642px;
 }
 
-.home-navbar .navbar-container .menu {
+.home-navbar .navbar-container .menu,
+.other-navbar .navbar-container .menu {
   height: 50px;
   display: flex;
   flex-direction: row;
@@ -19,12 +47,39 @@
   align-items: center;
 }
 
-.home-navbar .navbar-container .menu .brand-logo {
-  width: 180px;
-  height: 40px;
+/* ===== logo: favicon + PetMan ===== */
+.home-navbar .menu .brand-logo,
+.other-navbar .menu .brand-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
-.home-navbar .navbar-container .menu .links {
+.home-navbar .menu .brand-logo .brand-favicon,
+.other-navbar .menu .brand-logo .brand-favicon {
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+}
+
+.home-navbar .menu .brand-logo .brand-text,
+.other-navbar .menu .brand-logo .brand-text {
+  font-family: "Nunito", sans-serif;
+  font-weight: 800;
+  font-size: 60px;
+  line-height: 60px;
+  letter-spacing: -1px;
+  color: var(--pm-dark);
+}
+
+.home-navbar .menu .brand-logo .brand-text span,
+.other-navbar .menu .brand-logo .brand-text span {
+  color: var(--pm-pink);
+}
+
+/* ===== menyu ===== */
+.home-navbar .navbar-container .menu .links,
+.other-navbar .navbar-container .menu .links {
   min-width: 700px;
   display: flex;
   flex-direction: row;
@@ -32,48 +87,66 @@
   align-items: center;
 }
 
-.home-navbar .navbar-container .menu .links .login-button {
-  background: #3776cc;
-  color: #f8f8ff;
+.home-navbar .menu .links .login-button,
+.other-navbar .menu .links .login-button {
+  background: var(--pm-pink);
+  color: #fff;
+  border-radius: 20px;
+  text-transform: none;
 }
 
-.home-navbar .navbar-container .menu .user-avatar {
+.home-navbar .menu .links .login-button:hover,
+.other-navbar .menu .links .login-button:hover {
+  background: var(--pm-dark);
+}
+
+.home-navbar .navbar-container .menu .user-avatar,
+.other-navbar .navbar-container .menu .user-avatar {
   width: 50px;
   height: 50px;
   border-radius: 24px;
+  border: 2px solid var(--pm-pink);
 }
 
-.home-navbar a {
+.home-navbar a,
+.other-navbar a {
   text-decoration: none;
 }
 
-.home-navbar .hover-line a {
-  color: #f8f8ff;
+.home-navbar .hover-line a,
+.other-navbar .hover-line a {
+  color: var(--pm-dark);
+  font-weight: 500;
   z-index: 100;
 }
 
-.home-navbar .underline {
+.home-navbar .underline,
+.other-navbar .underline {
   display: block;
   content: "";
-  border-bottom: solid 2px #d7b686;
+  border-bottom: solid 2px var(--pm-pink);
 }
 
-.home-navbar .hover-line:after {
+.home-navbar .hover-line:after,
+.other-navbar .hover-line:after {
   display: block;
   content: "";
-  border-bottom: solid 2px #d7b686;
+  border-bottom: solid 2px var(--pm-pink);
   transform: scaleX(0);
   transition: transform 250ms ease-in-out;
 }
 
-.home-navbar .hover-line:hover:after {
+.home-navbar .hover-line:hover:after,
+.other-navbar .hover-line:hover:after {
   transform: scaleX(1);
 }
 
-.home-navbar div.hover-line:after {
+.home-navbar div.hover-line:after,
+.other-navbar div.hover-line:after {
   transform-origin: 0% 50%;
 }
 
+/* ===== faqat home: hero ===== */
 .home-navbar .navbar-container .header-frame {
   margin-top: 142px;
   height: 462px;
@@ -83,154 +156,45 @@
 }
 
 .home-navbar .navbar-container .header-frame .detail {
-  width: 510px;
+  width: 620px;
   display: flex;
   flex-direction: column;
 }
 
 .home-navbar .navbar-container .header-frame .detail .head-main-txt {
-  width: 450px;
-  height: 150px;
+  width: 600px;
+  height: auto;
   font-family: "Roboto Serif";
-  font-size: 50px;
+  font-size: 72px;
   font-style: normal;
-  font-weight: 500;
-  line-height: normal;
+  font-weight: 600;
+  line-height: 1.25;
   letter-spacing: -0.75px;
-  color: #f8f8ff;
-}
-
-.home-navbar .navbar-container .header-frame .detail .wel-txt {
-  width: 510px;
-  height: 42px;
-  font-family: "Roboto Serif";
-  font-size: 36px;
-  font-style: normal;
-  font-weight: 400;
-  line-height: normal;
-  letter-spacing: -0.54px;
-  color: #d7b686;
-}
-
-.home-navbar .navbar-container .header-frame .detail .service-txt {
-  margin-top: 23px;
-  width: 153px;
-  height: 23px;
-  font-family: "Roboto Serif";
-  font-size: 20px;
-  font-style: normal;
-  font-weight: 400;
-  line-height: normal;
-  letter-spacing: -0.3px;
-  color: #d5d5d5;
+  color: var(--pm-dark);
+  text-shadow: 3px 3px 0 var(--pm-cream);
 }
 
 .home-navbar .navbar-container .detail .signup {
-  margin-top: 73px;
+  margin-top: 60px;
 }
 
 .home-navbar .navbar-container .detail .signup .signup-button {
   width: 210px;
   height: 60px;
-  border-radius: 4px;
-  background: #1976d2;
+  border-radius: 30px;
+  background: var(--pm-pink);
   text-align: center;
   font-family: Poppins;
   font-size: 17px;
   font-style: normal;
-  font-weight: 400;
+  font-weight: 600;
   line-height: normal;
-  color: #f8f8ff;
+  color: #fff;
+  box-shadow: 0 8px 18px rgba(224, 62, 111, 0.35);
 }
 
-.home-navbar .navbar-container .logo-frame {
-  margin-top: 43px;
-  width: 690px;
-  height: 419px;
-}
-
-.home-navbar .navbar-container .logo-frame .logo-img {
-  width: 100%;
-  height: 100%;
-  background: url("/public/img/logo.webp");
-  background-size: contain;
-  background-repeat: no-repeat;
-  filter: invert(25%);
-}
-
-.other-navbar {
-  width: 100%;
-  height: 400px;
-  display: flex;
-  background: url("/public/img/banner.webp");
-  background-size: cover;
-}
-
-.other-navbar .navbar-container {
-  margin-top: 55px;
-}
-
-.other-navbar .navbar-container .menu {
-  height: 50px;
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.other-navbar .navbar-container .menu .brand-logo {
-  width: 180px;
-  height: 40px;
-}
-
-.other-navbar .navbar-container .menu .links {
-  min-width: 700px;
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.other-navbar .navbar-container .menu .links .login-button {
-  background: #3776cc;
-  color: #f8f8ff;
-}
-
-.other-navbar .navbar-container .menu .user-avatar {
-  width: 50px;
-  height: 50px;
-  border-radius: 24px;
-}
-
-.other-navbar a {
-  text-decoration: none;
-}
-
-.other-navbar .hover-line a {
-  color: #f8f8ff;
-  z-index: 100;
-}
-
-.other-navbar .underline {
-  display: block;
-  content: "";
-  border-bottom: solid 2px #d7b686;
-}
-
-.other-navbar .hover-line:after {
-  display: block;
-  content: "";
-  border-bottom: solid 2px #d7b686;
-  transform: scaleX(0);
-  transition: transform 250ms ease-in-out;
-}
-
-.other-navbar .hover-line:hover:after {
-  transform: scaleX(1);
-}
-
-.other-navbar div.hover-line:after {
-  transform-origin: 0% 50%;
+.home-navbar .navbar-container .detail .signup .signup-button:hover {
+  background: var(--pm-dark);
 }
 
 /* BASKET */
