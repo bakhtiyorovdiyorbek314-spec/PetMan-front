@@ -33,11 +33,10 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  background: #f8f8ff;
-  box-shadow:
-    15px 14px 4px rgba(0, 0, 0, 0.25),
-    inset -1px 0px 16px 13px rgb(24 23 112 / 20%);
+  background: #ffffff;
+  border-top: 6px solid #e03e6f;
   border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(38, 30, 24, 0.12);
   margin-bottom: 25px;
 }
 
@@ -49,7 +48,7 @@
 
 .order-page .order-right .order-info-box .liner {
   width: 100%;
-  border: 1px solid #a1a1a1;
+  border: 1px solid #f3c9a5;
   margin-top: 40px;
   margin-bottom: 8px;
 }
@@ -66,6 +65,7 @@
   height: 112px;
   filter: drop-shadow(0px 4px 4px rgba(0, 0, 0, 0.25));
   border-radius: 37px;
+  border: 3px solid #e03e6f;
 }
 
 .order-page .order-info-box .order-user-icon-box {
@@ -201,11 +201,19 @@
   width: 100%;
   max-height: 285px;
   margin-bottom: 25px;
-  background: #f8f8ff;
-  box-shadow:
-    -13px 16px 4px rgba(0, 0, 0, 0.25),
-    inset 0px -3px 20px 11px #18177033;
+  background: #ffffff;
+  border: 1px solid #f3e3d3;
+  border-left: 6px solid #e03e6f;
   border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(38, 30, 24, 0.12);
+  transition:
+    transform 250ms ease,
+    box-shadow 250ms ease;
+}
+
+.order-page .order-main-content .order-main-box:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 32px rgba(224, 62, 111, 0.22);
 }
 
 .order-page .order-main-content .order-main-box .order-box-scroll {
@@ -232,7 +240,7 @@
   .order-main-content
   .order-main-box
   .order-box-scroll::-webkit-scrollbar-thumb {
-  background-color: #8989db;
+  background-color: #e03e6f;
   border-radius: 5px;
 }
 
@@ -252,6 +260,7 @@
   height: 47px;
   border-radius: 29px;
   background-size: cover;
+  border: 2px solid #f3c9a5;
 }
 
 .order-page .order-box-scroll .orders-name-price .title-dish {
@@ -299,6 +308,9 @@
   box-sizing: border-box;
   border-radius: 5px;
   overflow: hidden;
+  border-top: 1px dashed #f3c9a5;
+  background: #fff5e7;
+  border-radius: 0 0 14px 14px;
 }
 
 .order-page .order-main-content .total-price-box .cancel-button {

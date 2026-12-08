@@ -7,7 +7,7 @@ const Footers = styled.div`
   width: 100%;
   height: 590px;
   display: flex;
-  background: #343434;
+  background: #010aab;
   background-size: cover;
 `;
 
@@ -36,7 +36,7 @@ export default function Footer() {
             </Box>
           </Stack>
           <Stack sx={{ ml: "288px" }} flexDirection={"row"}>
-            <Stack>
+            {/* <Stack>
               <Box>
                 <Box className={"foot-category-title"}>Sections</Box>
                 <Box className={"foot-category-link"}>
@@ -46,10 +46,10 @@ export default function Footer() {
                   <Link to="/help">Help</Link>
                 </Box>
               </Box>
-            </Stack>
+            </Stack> */}
             <Stack sx={{ ml: "100px" }}>
               <Box>
-                <Box className={"foot-category-title"}>Find us</Box>
+                <Box className={"foot-category-title"}>About us</Box>
                 <Box
                   flexDirection={"column"}
                   sx={{ mt: "20px" }}
@@ -57,28 +57,32 @@ export default function Footer() {
                   justifyContent={"space-between"}
                 >
                   <Box flexDirection={"row"} className={"find-us"}>
-                    <span>L.</span>
+                    <span>Location:</span>
                     <div>South Korea ,Suwon</div>
                   </Box>
                   <Box className={"find-us"}>
-                    <span>P.</span>
+                    <span>Contact:</span>
                     <div>+8210 77657077</div>
                   </Box>
                   <Box className={"find-us"}>
-                    <span>E.</span>
+                    <span>Email:</span>
                     <div>bakhtiyorovdiyorbek314@gmail.com</div>
                   </Box>
-                  <Box className={"find-us"}>
+                  {/* <Box className={"find-us"}>
                     <span>H.</span>
                     <div> 24 hours available</div>
-                  </Box>
+                  </Box> */}
                 </Box>
               </Box>
             </Stack>
           </Stack>
         </Stack>
         <Stack
-          style={{ border: "1px solid #C5C8C9", width: "100%", opacity: "0.2" }}
+          style={{
+            border: "1px solid #C5C8C9",
+            width: "100%",
+            opacity: "0.2",
+          }}
           sx={{ mt: "80px" }}
         ></Stack>
         <Stack className={"copyright-txt"}>

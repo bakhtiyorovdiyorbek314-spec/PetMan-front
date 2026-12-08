@@ -170,7 +170,13 @@ export default function HomeNavbar(props: HomeNavbarProps) {
         </Stack>
         <Stack className={"header-frame"}>
           <Stack className={"detail"}>
-            <Box className={"head-main-txt"}>동물도 아기처럼</Box>
+            <Box className={"head-main-txt"}>
+              <img
+                src="/img/hero-text.svg"
+                alt="동물도 아기처럼"
+                className="hero-svg"
+              />
+            </Box>
             <Box className={"signup"}>
               {!authMember ? (
                 <Button

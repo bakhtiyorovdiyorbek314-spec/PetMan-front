@@ -136,7 +136,7 @@ export default function OrdersPage() {
             <input
               type={"text"}
               name={"cardNumber"}
-              placeholder={"Card number : **** 4090 2002 7495"}
+              placeholder={"Card number : **** 123 456 7495"}
               className={"card-input"}
             />
             <div
@@ -155,14 +155,14 @@ export default function OrdersPage() {
               <input
                 type={"text"}
                 name={"cardCVV"}
-                placeholder={"CVV : 010"}
+                placeholder={"CVV : 01034343434"}
                 className={"card-half-input"}
               />
             </div>
             <input
               type={"text"}
               name={"cardCreator"}
-              placeholder={"Justin Robertson"}
+              placeholder={"Tim Carlson"}
               className={"card-input"}
             />
             <div className={"cards-box"}>

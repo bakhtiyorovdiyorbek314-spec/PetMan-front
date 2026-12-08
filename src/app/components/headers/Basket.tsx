@@ -104,7 +104,7 @@ export default function Basket(props: BasketProps) {
               right: 14,
               width: 10,
               height: 10,
-              bgcolor: "background.paper",
+              bgcolor: "#e03e6f",
               transform: "translateY(-50%) rotate(45deg)",
               zIndex: 0,
             },

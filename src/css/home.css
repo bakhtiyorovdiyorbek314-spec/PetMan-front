@@ -6,12 +6,39 @@
 /** STATISTICS **/
 
 .homepage .static-frame {
+  position: relative;
   width: 100%;
   height: 236px;
-  background: #343434;
+  overflow: hidden;
+  background: linear-gradient(135deg, #302440 0%, #261e18 100%);
+}
+
+.homepage .static-frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='%23fff5e7' fill-opacity='0.06'%3E%3Cellipse cx='40' cy='50' rx='10' ry='8'/%3E%3Ccircle cx='28' cy='36' r='4.5'/%3E%3Ccircle cx='36' cy='29' r='4.5'/%3E%3Ccircle cx='44' cy='29' r='4.5'/%3E%3Ccircle cx='52' cy='36' r='4.5'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 80px 80px;
+  pointer-events: none;
+}
+.homepage .static-frame::after {
+  content: "";
+  position: absolute;
+  top: -80px;
+  right: -60px;
+  width: 280px;
+  height: 280px;
+  background: radial-gradient(
+    circle,
+    rgba(224, 62, 111, 0.35),
+    transparent 70%
+  );
+  pointer-events: none;
 }
 
 .homepage .static-frame .info {
+  position: relative;
+  z-index: 1;
   height: 100%;
   display: flex;
   flex-direction: row;
@@ -20,12 +47,21 @@
 }
 
 .homepage .static-frame .info .static-box {
-  width: 200px;
-  height: 116px;
+  width: 220px;
+  height: 140px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
+}
+
+.homepage .static-frame .static-icon {
+  color: #e03e6f;
+  line-height: 1;
+}
+
+.homepage .static-frame .static-icon svg {
+  font-size: 28px;
 }
 
 .homepage .static-frame .info .static-box .static-num {
@@ -34,18 +70,19 @@
   font-size: 54px;
   font-style: normal;
   font-weight: 600;
-  line-height: 80px;
-  color: #d7b686;
+  line-height: 70px;
+  color: #fff5e7;
+  font-variant-numeric: tabular-nums; /* raqam oshganda kenglik sakramaydi */
 }
 
 .homepage .static-frame .info .static-box .static-text {
   text-align: center;
   font-family: "Poppins";
-  font-size: 20px;
+  font-size: 18px;
   font-style: normal;
   font-weight: 500;
-  line-height: 30px;
-  color: #d7b586;
+  line-height: 28px;
+  color: #f3c9a5;
 }
 
 /** POPULAR accessories **/
@@ -487,4 +524,8 @@
 .homepage .events-frame .swiper-pagination-bullet-active {
   background: #343434;
   border-radius: 50%;
+}
+
+.vet-title {
+  color: #261e18;
 }

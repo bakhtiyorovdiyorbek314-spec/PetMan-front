@@ -15,16 +15,16 @@ const light = {
       paper: common.white,
     },
     primary: {
-      contrastText: "#d7b586",
-      main: "#343434",
+      contrastText: "#e03e6f",
+      main: "##261e18",
     },
     secondary: {
-      contrastText: "#343434",
-      main: "#d7b586",
+      contrastText: "##261e18",
+      main: "#e03e6f",
     },
     text: {
-      primary: "#343434",
-      secondary: "#d7b586",
+      primary: "#261e18",
+      secondary: "#e03e6f",
       dark: common.black,
     },
   },

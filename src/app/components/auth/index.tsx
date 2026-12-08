@@ -140,44 +140,44 @@ export default function AuthenticationModal(props: AuthenticationModalProps) {
       >
         <Fade in={signupOpen}>
           <Stack
-            className={classes.paper}
-            direction={"row"}
-            sx={{ width: "800px" }}
+            className={`${classes.paper} signup-paper`}
+            direction={"column"}
           >
-            <ModalImg src={"/img/auth.webp"} alt="camera" />
-            <Stack sx={{ marginLeft: "69px", alignItems: "center" }}>
-              <h2>Signup Form</h2>
-              <TextField
-                sx={{ marginTop: "7px" }}
-                id="outlined-basic"
-                label="username"
-                variant="outlined"
-                onChange={handleUsersname}
-              />
-              <TextField
-                sx={{ my: "17px" }}
-                id="outlined-basic"
-                label="phone number"
-                variant="outlined"
-                onChange={handlePhone}
-              />
-              <TextField
-                id="outlined-basic"
-                label="password"
-                variant="outlined"
-                onChange={handlePassword}
-                onKeyDown={handleSignupKeyDown}
-              />
-              <Fab
-                sx={{ marginTop: "30px", width: "120px" }}
-                variant="extended"
-                color="primary"
-                onClick={handleSignupRequest}
-              >
-                <LoginIcon sx={{ mr: 1 }} />
-                Signup
-              </Fab>
-            </Stack>
+            <h2 className="signup-title">Signup Form</h2>
+            <p className="signup-sub">Join the PetMan family</p>
+
+            <TextField
+              className="signup-field"
+              id="signup-username"
+              label="username"
+              variant="outlined"
+              onChange={handleUsersname}
+            />
+            <TextField
+              className="signup-field"
+              id="signup-phone"
+              label="phone number"
+              variant="outlined"
+              onChange={handlePhone}
+            />
+            <TextField
+              className="signup-field"
+              id="signup-password"
+              label="password"
+              type="password"
+              variant="outlined"
+              onChange={handlePassword}
+              onKeyDown={handleSignupKeyDown}
+            />
+
+            <Fab
+              className="signup-fab"
+              variant="extended"
+              onClick={handleSignupRequest}
+            >
+              <LoginIcon sx={{ mr: 1 }} />
+              Signup
+            </Fab>
           </Stack>
         </Fade>
       </Modal>
@@ -196,44 +196,37 @@ export default function AuthenticationModal(props: AuthenticationModalProps) {
       >
         <Fade in={loginOpen}>
           <Stack
-            className={classes.paper}
-            direction={"row"}
-            sx={{ width: "700px" }}
+            className={`${classes.paper} signup-paper`}
+            direction={"column"}
           >
-            <ModalImg src={"/img/auth.webp"} alt="camera" />
-            <Stack
-              sx={{
-                marginLeft: "65px",
-                marginTop: "25px",
-                alignItems: "center",
-              }}
+            <h2 className="signup-title">Login Form</h2>
+            <p className="signup-sub">Welcome back to PetMan</p>
+
+            <TextField
+              className="signup-field"
+              id="login-username"
+              label="username"
+              variant="outlined"
+              onChange={handleUsersname}
+            />
+            <TextField
+              className="signup-field"
+              id="login-password"
+              label="password"
+              variant="outlined"
+              type="password"
+              onChange={handlePassword}
+              onKeyDown={handleLoginKeyDown}
+            />
+
+            <Fab
+              className="signup-fab"
+              variant="extended"
+              onClick={handleLoginRequest}
             >
-              <h2>Login Form</h2>
-              <TextField
-                id="outlined-basic"
-                label="username"
-                variant="outlined"
-                sx={{ my: "10px" }}
-                onChange={handleUsersname}
-              />
-              <TextField
-                id={"outlined-basic"}
-                label={"password"}
-                variant={"outlined"}
-                type={"password"}
-                onChange={handlePassword}
-                onKeyDown={handleLoginKeyDown}
-              />
-              <Fab
-                sx={{ marginTop: "27px", width: "120px" }}
-                variant={"extended"}
-                color={"primary"}
-                onClick={handleLoginRequest}
-              >
-                <LoginIcon sx={{ mr: 1 }} />
-                Login
-              </Fab>
-            </Stack>
+              <LoginIcon sx={{ mr: 1 }} />
+              Login
+            </Fab>
           </Stack>
         </Fade>
       </Modal>

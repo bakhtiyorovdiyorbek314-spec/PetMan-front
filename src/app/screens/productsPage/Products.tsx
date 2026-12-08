@@ -324,19 +324,21 @@ export default function Products(props: ProductProps) {
 
       <div className={"brands-logo"}>
         <Container className={"family-brands"}>
-          <Box className={"category-title"}>Veterinar Service</Box>
+          <Box className={"category-title"}>
+            Online Vet Consultation Service
+          </Box>
           <Stack className={"brand-list"}>
             <Box className={"review-box"}>
-              <img src={"/img/gurme.png"} alt="" />
+              <img src={"/img/doctor-1.jpeg"} alt="" />
             </Box>
             <Box className={"review-box"}>
-              <img src={"/img/seafood.png"} alt="" />
+              <img src={"/img/doctor-5.jpeg"} alt="" />
             </Box>
             <Box className={"review-box"}>
-              <img src={"/img/doner.png"} alt="" />
+              <img src={"/img/doctor-3.jpeg"} alt="" />
             </Box>
             <Box className={"review-box"}>
-              <img src={"/img/sweets.png"} alt="" />
+              <img src={"/img/doctor-4.jpeg"} alt="" />
             </Box>
           </Stack>
         </Container>
@@ -347,11 +349,14 @@ export default function Products(props: ProductProps) {
           <Stack className={"address-area"}>
             <Box className={"title"}>Our address</Box>
             <iframe
-              style={{ marginTop: "60px" }}
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d96326.03685561026!2d28.92022666528895!3d41.02112846139867!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14cab82bea99445f%3A0x6ed7f4baceb4476c!2sMaiden&#39;s%20Tower!5e0!3m2!1sen!2skr!4v1757106097524!5m2!1sen!2skr"
+              className={"address-map"}
+              title="PetMan address"
+              src="https://www.google.com/maps?q=Suwon,+South+Korea&hl=en&z=14&output=embed"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              allowFullScreen
               width="1320"
               height="500"
-              referrerPolicy="no-referrer-when-downgrade"
             ></iframe>
           </Stack>
         </Container>

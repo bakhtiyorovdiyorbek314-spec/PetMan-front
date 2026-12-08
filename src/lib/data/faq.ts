@@ -1,8 +1,7 @@
 export const faq = [
   {
-    question: "How do I place an order?",
-    answer:
-      "Choose the products you like, add them to your basket, and confirm your order. It only takes a minute!",
+    question: "How do I connect with vet consultation?",
+    answer: "Call Operater and choose Veterinars 📞  Admin:0107765707,",
   },
   {
     question: "How long does delivery take?",
